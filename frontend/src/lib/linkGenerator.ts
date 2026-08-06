@@ -35,7 +35,7 @@ export async function saveEditorState(
     new Date(Date.now() + 24 * 60 * 60 * 1000)
   );
 
-  console.log("Saving editor state to Firestore:", data);
+  // console.log("Saving editor state to Firestore:", data);
 
   console.log(db);
 
@@ -44,7 +44,7 @@ export async function saveEditorState(
     data
   );
 
-  console.log("Document written with ID:", docRef.id);
+  // console.log("Document written with ID:", docRef.id);
 
   return docRef.id;
 }
