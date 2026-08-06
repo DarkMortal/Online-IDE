@@ -3,6 +3,6 @@ services:
     name: online-ide-service
     runtime: image # Required for prebuilt images
     image:
-      url: docker.io/darkmortal69/onlineide:infinity2.1
+      url: docker.io/darkmortal69/onlineide:infinity2.3
     plan: free # e.g., free, starter, standard
     region: ohio # Service region
