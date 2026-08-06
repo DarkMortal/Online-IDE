@@ -7,7 +7,7 @@ import type { RootState } from "../../store/store";
 
 export default function LanguageSelector() {
     const dispatch = useDispatch();
-    const { language } = useSelector((state: RootState) => state.editor);
+    const language = useSelector((state: RootState) => state.editor.language);
 
     const handleLanguageChange = (language: string) => {
         dispatch(setLanguage(language));
