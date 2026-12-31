@@ -39,9 +39,9 @@ function App() {
           
           dispatch(setCode(sharedState.code));
           dispatch(setLanguage(sharedState.language));
-          dispatch(setInput(sharedState.input!));
-          dispatch(setOutput(sharedState.output!));
-          dispatch(setOutputType(sharedState.outputType === 'success' ? 'success' : 'error'));
+          dispatch(setInput(sharedState.input ?? ''));
+          dispatch(setOutput(sharedState.output ?? ''));
+          dispatch(setOutputType(sharedState.outputType === 'error' ? 'error' : 'success'));
           dispatch(setSharableLink(shareId));
         } else {
           toast({
