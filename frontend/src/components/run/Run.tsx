@@ -36,8 +36,7 @@ export default function Run() {
         axios.post("/compile", {
                 lang: language,
                 code: code,
-                inputs: input.trim() ? input
-                        .split("\n").map(line => line.trim()): []
+                inputs: input === '' ? [] : input.split(/\r?\n/)
             },{
                 headers: {
                     "Content-Type": "application/json",
