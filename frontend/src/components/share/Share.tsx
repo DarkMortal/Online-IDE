@@ -44,10 +44,33 @@ export default function Share() {
         }
         const id = editorState.editor.sharableLink || '';
         if (id) {
-            updateEditorState(id, editorState, {
+            const saved = await updateEditorState(id, editorState, {
                 saveInput: inputRef.current?.checked || false,
                 saveOutput: outputRef.current?.checked || false
             });
+            if (!saved) {
+                toast({
+                    title: 'Failed to save changes',
+                    description: 'Please try again.',
+                    status: 'error',
+                    duration: 5000,
+                    isClosable: true,
+                });
+                return;
+            }
+            const shareLink = `${window.location.origin}/?share=${id}`;
+            try {
+                await navigator.clipboard.writeText(shareLink);
+            } catch {
+                toast({
+                    title: 'Changes saved',
+                    description: 'The link could not be copied to the clipboard.',
+                    status: 'warning',
+                    duration: 5000,
+                    isClosable: true,
+                });
+                return;
+            }
             toast({
                 title: 'Changes saved',
                 description: 'Sharable link has been updated and copied to clipboard.',
@@ -55,8 +78,6 @@ export default function Share() {
                 duration: 5000,
                 isClosable: true,
             });
-            const shareLink = `${window.location.origin}/?share=${id}`;
-            await navigator.clipboard.writeText(shareLink);
             onClose();
             return;
         }
